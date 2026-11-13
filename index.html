@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Estoque - POO V5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Cadastro de Produtos</h1>
+
+        <!-- Botão Conceito Bootstrap -->
+        <div class="bootstrap-container">
+            <button type="button" id="btn-bootstrap" class="btn-bootstrap">
+                Ver Conceito Bootstrap
+            </button>
+        </div>
+
+        <!-- Mensagens Inline -->
+        <div id="mensagem-erro" class="mensagem-erro" role="alert"></div>
+        <div id="mensagem-sucesso" class="mensagem-sucesso" role="status"></div>
+
+        <!-- Formulário de Entrada -->
+        <form id="produto-form">
+
+            <input type="hidden" id="indice-edicao">
+
+            <div class="form-group">
+                <label for="nome">Nome do produto:</label>
+                <input type="text" id="nome"
+                    placeholder="Ex. Notebook" required />
+            </div>
+
+            <div class="form-group">
+                <label for="preco">Preço (R$):</label>
+                <input type="number" id="preco"
+                    step="0.01" min="0.01"
+                    placeholder="Ex. 3500.00" required />
+            </div>
+
+            <div class="form-group">
+                <label for="quantidade">Quantidade:</label>
+                <input type="number" id="quantidade"
+                    min="0" step="1"
+                    placeholder="Ex. 5" required />
+            </div>
+
+            <button type="submit" id="btn-adicionar" class="btn-primary">
+                Adicionar Produto
+            </button>
+
+            <button type="button" id="btn-cancelar" class="btn-secondary" hidden>
+                Cancelar Edição
+            </button>
+
+        </form>
+
+        <!-- Pesquisa -->
+        <div class="form-group">
+            <label for="pesquisa">Pesquisar produto:</label>
+            <input type="text" id="pesquisa"
+                placeholder="Digite o nome do produto...">
+        </div>
+
+        <!-- Cabeçalho de Ações e Resumo -->
+        <div class="resumo-container">
+
+            <h3 id="total-estoque">Total em Estoque: R$0,00</h3>
+
+            <button id="limpar-tabela" type="button" class="btn-danger">
+                Limpar Tudo
+            </button>
+
+        </div>
+
+        <!-- Tabela de Exibição -->
+        <table id="tabela-produtos">
+
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço Un.</th>
+                    <th>Qtd.</th>
+                    <th>Subtotal</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- As linhas da tabela serão inseridas pelo JS -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+
+        <div class="modal-conteudo">
+
+            <h2>⚠️ Confirmar exclusão</h2>
+
+            <p id="texto-confirmacao">
+                Tem certeza de que deseja realizar esta ação?
+            </p>
+
+            <div class="modal-botoes">
+
+                <button type="button" id="btn-confirmar" class="btn-danger">
+                    Confirmar
+                </button>
+
+                <button type="button" id="btn-fechar" class="btn-secondary">
+                    Cancelar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal Conceito Bootstrap -->
+    <div id="modal-bootstrap" class="modal">
+
+        <div class="modal-conteudo">
+
+            <h2>💡 Conceito Bootstrap</h2>
+
+            <p>
+                O Bootstrap é um framework CSS que facilita a criação
+                de interfaces modernas, responsivas e organizadas.
+            </p>
+
+            <p>Neste projeto, poderíamos utilizá-lo para:</p>
+
+            <ul>
+                <li>Personalizar formulários.</li>
+                <li>Criar botões estilizados.</li>
+                <li>Organizar tabelas responsivas.</li>
+                <li>Construir janelas modais.</li>
+                <li>Adaptar a interface para celulares e computadores.</li>
+            </ul>
+
+            <p>
+                Nesta versão, utilizamos CSS e JavaScript próprios
+                para desenvolver os componentes da interface,
+                aplicando conceitos semelhantes aos do Bootstrap.
+            </p>
+
+            <button type="button" id="btn-fechar-bootstrap" class="btn-secondary">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

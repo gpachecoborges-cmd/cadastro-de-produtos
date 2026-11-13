@@ -1,0 +1,473 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --verde: #087f5b;
+    --verde-escuro: #066447;
+    --verde-claro: #e6f4ef;
+    --vermelho: #dc3545;
+    --cinza: #64748b;
+    --fundo: #f1f5f3;
+    --texto: #1e293b;
+    --borda: #e2e8f0;
+}
+
+
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #101827, #1e293b, #263449);
+    color: var(--texto);
+    padding: 25px;
+    min-height: 100vh;
+}
+
+
+
+/* =================================
+   CONTAINER PRINCIPAL
+================================= */
+
+.container {
+    max-width: 950px;
+    background: #ffffff;
+    margin: 35px auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(15, 70, 50, 0.08);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #123b2d;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--verde);
+    border-radius: 10px;
+    margin: 12px auto 0;
+}
+
+/* =================================
+   BOTÃO BOOTSTRAP
+================================= */
+
+.bootstrap-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.btn-bootstrap {
+    background: linear-gradient(135deg, #7952b3, #5e3b94);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    box-shadow: 0 4px 10px rgba(121,82,179,0.2);
+}
+
+.btn-bootstrap:hover {
+    background: #5e3b94;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   FORMULÁRIO
+================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: #f8fbf9;
+    border: 1px solid #e4eee8;
+    border-radius: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+label {
+    font-weight: 650;
+    font-size: 14px;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    font-size: 15px;
+    color: var(--texto);
+    background: white;
+    transition: 0.25s;
+}
+
+input::placeholder {
+    color: #a0aaa5;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 4px rgba(8,127,91,0.10);
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+button {
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 650;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #09966b, #087f5b);
+    color: white;
+    box-shadow: 0 4px 10px rgba(8,127,91,0.18);
+}
+
+.btn-primary:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8,127,91,0.22);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e54855, #c92a3a);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #b91f30;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+.btn-editar {
+    background: #f0ad4e;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.btn-editar:hover {
+    background: #d89427;
+}
+
+.btn-remover {
+    background: #dc3545;
+    color: white;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.btn-remover:hover {
+    background: #b91f30;
+}
+
+/* =================================
+   MENSAGENS
+================================= */
+
+.mensagem-erro,
+.mensagem-sucesso {
+    display: none;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 550;
+    animation: aparecer 0.3s ease;
+}
+
+.mensagem-erro {
+    background: #fff0f0;
+    color: #b42332;
+    border: 1px solid #ffc9ce;
+    border-left: 5px solid #dc3545;
+}
+
+.mensagem-sucesso {
+    background: #eaf8f0;
+    color: #087443;
+    border: 1px solid #bce8cd;
+    border-left: 5px solid #16a36a;
+}
+
+/* =================================
+   RESUMO DO ESTOQUE
+================================= */
+
+.resumo-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 20px;
+    background: var(--verde-claro);
+    border: 1px solid #d0eadf;
+    border-radius: 12px;
+}
+
+#total-estoque {
+    font-size: 19px;
+    color: #075c43;
+    font-weight: 750;
+}
+
+/* =================================
+   PESQUISA
+================================= */
+
+#pesquisa {
+    margin-bottom: 20px;
+}
+
+/* =================================
+   TABELA
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+}
+
+th {
+    background: linear-gradient(135deg, #087f5b, #066447);
+    color: white;
+    padding: 16px 12px;
+    font-size: 13px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+td {
+    border-bottom: 1px solid var(--borda);
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+tbody tr {
+    background: white;
+    transition: background 0.2s;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fbf9;
+}
+
+tbody tr:hover {
+    background: #eaf6f0;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =================================
+   MODAIS
+================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 25, 20, 0.65);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    background: white;
+    padding: 32px;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: modalEntrada 0.3s ease;
+}
+
+.modal-conteudo h2 {
+    color: #123b2d;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.modal-conteudo p {
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.modal-conteudo ul {
+    padding-left: 22px;
+    margin-bottom: 18px;
+    color: #475569;
+    line-height: 2;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* =================================
+   ANIMAÇÕES
+================================= */
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   ELEMENTOS OCULTOS
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+        margin: 15px auto;
+        border-radius: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .bootstrap-container {
+        justify-content: center;
+    }
+
+    form {
+        padding: 17px;
+    }
+
+    .resumo-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #total-estoque {
+        font-size: 16px;
+    }
+
+    .modal-conteudo {
+        padding: 23px;
+    }
+
+    .modal-botoes {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px 6px;
+    }
+
+    .btn-editar,
+    .btn-remover {
+        display: block;
+        width: 100%;
+        margin: 4px 0;
+    }
+}

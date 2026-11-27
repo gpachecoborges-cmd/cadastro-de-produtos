@@ -470,4 +470,56 @@ tbody tr:last-child td {
         width: 100%;
         margin: 4px 0;
     }
+   /* =================================
+   FOTO DE PERFIL REDONDA
+================================= */
+
+.perfil-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid var(--verde);
+    padding: 3px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(8, 127, 91, 0.25);
+    transition: all 0.3s ease;
+}
+
+.foto-perfil:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px rgba(8, 127, 91, 0.35);
+}
+
+.perfil-container h2 {
+    margin-top: 14px;
+    color: #123b2d;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.perfil-container p {
+    color: var(--cinza);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+    .foto-perfil {
+        width: 120px;
+        height: 120px;
+    }
+}
 }
